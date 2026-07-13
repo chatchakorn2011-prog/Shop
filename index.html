@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EarthComputer | แรงทุกสเปก พร้อมทุกการใช้งาน</title>
+<meta name="description" content="ร้านจำหน่ายอุปกรณ์คอมพิวเตอร์และเกมมิ่งครบวงจร CPU, การ์ดจอ, เมนบอร์ด, RAM, SSD, Power Supply และอุปกรณ์เสริม">
+
+<style>
+  /* ==========================================================
+     1. CSS VARIABLES / THEME (โทนม่วง + ฟ้านีออน, Material Design 3 style)
+     ========================================================== */
+  :root{
+    --primary: #7c3aed;        /* ม่วงหลัก */
+    --primary-dark: #5b21b6;   /* ม่วงเข้ม */
+    --primary-light: #a78bfa;  /* ม่วงอ่อน */
+    --accent: #22d3ee;         /* ฟ้านีออนรอง */
+    --accent-glow: #67e8f9;
+
+    --bg: #0d0b1a;             /* พื้นหลังหลัก โทนเข้ม */
+    --bg-alt: #14102a;         /* พื้นหลังสลับ section */
+    --surface: rgba(255,255,255,0.06);
+    --surface-border: rgba(255,255,255,0.12);
+
+    --text: #f3f1fa;
+    --text-muted: #b9b3cf;
+
+    --radius-sm: 10px;
+    --radius-md: 18px;
+    --radius-lg: 28px;
+
+    --shadow-md: 0 8px 24px rgba(0,0,0,0.35);
+    --shadow-glow: 0 0 24px rgba(124,58,237,0.45);
+
+    --transition: 0.3s cubic-bezier(.4,0,.2,1);
+  }
+
+  /* ==========================================================
+     2. RESET
+     ========================================================== */
+  *,*::before,*::after{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{
+    font-family:'Segoe UI',"Noto Sans Thai",Tahoma,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  img{ max-width:100%; display:block; }
+  a{ text-decoration:none; color:inherit; }
+  ul{ list-style:none; }
+  button{ font-family:inherit; cursor:pointer; border:none; }
+
+  /* พื้นหลัง glow แบบ decorative ทั่วเว็บ */
+  body::before{
+    content:"";
+    position:fixed; top:-20%; left:-10%;
+    width:60vw; height:60vw;
+    background:radial-gradient(circle, rgba(124,58,237,0.25), transparent 70%);
+    filter:blur(40px);
+    z-index:-2;
+  }
+  body::after{
+    content:"";
+    position:fixed; bottom:-20%; right:-10%;
+    width:55vw; height:55vw;
+    background:radial-gradient(circle, rgba(34,211,238,0.18), transparent 70%);
+    filter:blur(40px);
+    z-index:-2;
+  }
+
+  .container{
+    max-width:1200px;
+    margin:0 auto;
+    padding:0 24px;
+  }
+
+  .section-title{
+    font-size:clamp(1.8rem,4vw,2.6rem);
+    font-weight:800;
+    text-align:center;
+    margin-bottom:10px;
+    background:linear-gradient(90deg, var(--primary-light), var(--accent));
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+  }
+  .section-sub{
+    text-align:center;
+    color:var(--text-muted);
+    max-width:640px;
+    margin:0 auto 48px;
+    font-size:1rem;
+  }
+
+  /* ปุ่มหลัก */
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    padding:14px 32px;
+    border-radius:100px;
+    font-weight:700;
+    font-size:1rem;
+    transition:transform var(--transition), box-shadow var(--transition), background var(--transition);
+  }
+  .btn-primary{
+    background:linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color:#fff;
+    box-shadow:var(--shadow-glow);
+  }
+  .btn-primary:hover{
+    transform:translateY(-3px) scale(1.03);
+    box-shadow:0 0 32px rgba(124,58,237,0.65);
+  }
+  .btn-outline{
+    background:transparent;
+    color:var(--text);
+    border:1.5px solid var(--surface-border);
+    backdrop-filter:blur(6px);
+  }
+  .btn-outline:hover{
+    border-color:var(--accent);
+    color:var(--accent);
+    transform:translateY(-3px);
+  }
+
+  /* ==========================================================
+     3. NAVBAR (Glass Effect)
+     ========================================================== */
+  header.navbar{
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:1000;
+    background:rgba(13,11,26,0.55);
+    backdrop-filter:blur(14px) saturate(160%);
+    -webkit-backdrop-filter:blur(14px) saturate(160%);
+    border-bottom:1px solid var(--surface-border);
+    transition:background var(--transition), box-shadow var(--transition);
+  }
+  header.navbar.scrolled{
+    background:rgba(13,11,26,0.85);
+    box-shadow:0 4px 20px rgba(0,0,0,0.4);
+  }
+  .nav-inner{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:14px 24px;
+  }
+  .nav-brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-weight:800;
+    font-size:1.25rem;
+    letter-spacing:.5px;
+  }
+  .nav-brand img{
+    width:40px; height:40px;
+    border-radius:50%;
+    object-fit:cover;
+    border:2px solid var(--accent);
+    box-shadow:0 0 12px rgba(34,211,238,0.5);
+  }
+  .nav-brand span{
+    background:linear-gradient(90deg, #fff, var(--accent-glow));
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+  }
+  .nav-links{
+    display:flex;
+    gap:8px;
+    align-items:center;
+  }
+  .nav-links a{
+    padding:10px 18px;
+    border-radius:100px;
+    font-weight:600;
+    font-size:.95rem;
+    color:var(--text-muted);
+    transition:all var(--transition);
+    position:relative;
+  }
+  .nav-links a:hover, .nav-links a.active{
+    color:#fff;
+    background:var(--surface);
+  }
+  .nav-toggle{
+    display:none;
+    flex-direction:column;
+    gap:5px;
+    background:transparent;
+    padding:8px;
+  }
+  .nav-toggle span{
+    width:26px; height:2.5px;
+    background:var(--text);
+    border-radius:2px;
+    transition:all var(--transition);
+  }
+
+  /* ==========================================================
+     4. HERO SECTION
+     ========================================================== */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    padding:120px 0 60px;
+    overflow:hidden;
+  }
+  .hero-bg{
+    position:absolute;
+    inset:0;
+    z-index:-1;
+  }
+  .hero-bg img{
+    width:100%; height:100%;
+    object-fit:cover;
+    opacity:.28;
+  }
+  .hero-bg::after{
+    content:"";
+    position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(13,11,26,0.4) 0%, var(--bg) 92%);
+  }
+  .hero-inner{
+    display:grid;
+    grid-template-columns:1.1fr .9fr;
+    gap:50px;
+    align-items:center;
+  }
+  .hero-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:8px 18px;
+    border-radius:100px;
+    background:var(--surface);
+    border:1px solid var(--surface-border);
+    font-size:.85rem;
+    color:var(--accent-glow);
+    margin-bottom:20px;
+    animation:fadeUp .8s ease both;
+  }
+  .hero-badge .dot{
+    width:8px; height:8px;
+    border-radius:50%;
+    background:var(--accent);
+    box-shadow:0 0 8px var(--accent);
+    animation:pulse 1.6s infinite;
+  }
+  .hero h1{
+    font-size:clamp(2.2rem, 5.5vw, 3.6rem);
+    font-weight:900;
+    line-height:1.15;
+    margin-bottom:18px;
+    animation:fadeUp .8s ease .1s both;
+  }
+  .hero h1 .highlight{
+    background:linear-gradient(90deg, var(--primary-light), var(--accent));
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+  }
+  .hero p.desc{
+    color:var(--text-muted);
+    font-size:1.05rem;
+    max-width:560px;
+    margin-bottom:32px;
+    animation:fadeUp .8s ease .2s both;
+  }
+  .hero-actions{
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+    animation:fadeUp .8s ease .3s both;
+  }
+  .hero-visual{
+    position:relative;
+    animation:fadeUp .9s ease .25s both;
+  }
+  .hero-visual .glow-card{
+    position:relative;
+    border-radius:var(--radius-lg);
+    overflow:hidden;
+    border:1px solid var(--surface-border);
+    box-shadow:var(--shadow-md), 0 0 60px rgba(124,58,237,0.35);
+    transform:perspective(900px) rotateY(-6deg) rotateX(2deg);
+    transition:transform .5s ease;
+  }
+  .hero-visual .glow-card:hover{
+    transform:perspective(900px) rotateY(0) rotateX(0);
+  }
+  .hero-visual img{ width:100%; height:340px; object-fit:cover; }
+
+  .hero-stats{
+    display:flex;
+    gap:24px;
+    margin-top:40px;
+    flex-wrap:wrap;
+    animation:fadeUp .8s ease .4s both;
+  }
+  .hero-stats div{
+    padding:16px 22px;
+    background:var(--surface);
+    border:1px solid var(--surface-border);
+    border-radius:var(--radius-md);
+    backdrop-filter:blur(10px);
+    min-width:120px;
+  }
+  .hero-stats strong{
+    display:block;
+    font-size:1.5rem;
+    color:var(--accent-glow);
+  }
+  .hero-stats span{
+    font-size:.82rem;
+    color:var(--text-muted);
+  }
+
+  @keyframes fadeUp{
+    from{ opacity:0; transform:translateY(24px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+  @keyframes pulse{
+    0%,100%{ transform:scale(1); opacity:1; }
+    50%{ transform:scale(1.5); opacity:.5; }
+  }
+
+  /* ==========================================================
+     5. ABOUT SECTION
+     ========================================================== */
+  .about{
+    padding:100px 0;
+    background:var(--bg-alt);
+    position:relative;
+  }
+  .about-grid{
+    display:grid;
+    grid-template-columns:.9fr 1.1fr;
+    gap:50px;
+    align-items:center;
+  }
+  .about-img{
+    position:relative;
+    border-radius:var(--radius-lg);
+    overflow:hidden;
+    border:1px solid var(--surface-border);
+    box-shadow:var(--shadow-md);
+  }
+  .about-img img{ width:100%; height:380px; object-fit:cover; }
+  .about-text h2{
+    font-size:clamp(1.6rem,3.6vw,2.2rem);
+    font-weight:800;
+    margin-bottom:18px;
+  }
+  .about-text h2 span{ color:var(--accent-glow); }
+  .about-text p{
+    color:var(--text-muted);
+    margin-bottom:26px;
+  }
+  .about-features{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+  }
+  .feature-card{
+    background:var(--surface);
+    border:1px solid var(--surface-border);
+    border-radius:var(--radius-md);
+    padding:18px;
+    transition:transform var(--transition), border-color var(--transition);
+  }
+  .feature-card:hover{
+    transform:translateY(-5px);
+    border-color:var(--primary-light);
+  }
+  .feature-card .icon{
+    font-size:1.6rem;
+    margin-bottom:8px;
+  }
+  .feature-card h4{ font-size:.98rem; margin-bottom:4px; }
+  .feature-card p{ font-size:.82rem; color:var(--text-muted); margin:0; }
+
+  /* ==========================================================
+     6. PRODUCT SECTION
+     ========================================================== */
+  .products{
+    padding:100px 0;
+  }
+  .filter-bar{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+    justify-content:center;
+    margin-bottom:44px;
+  }
+  .filter-btn{
+    padding:10px 22px;
+    border-radius:100px;
+    background:var(--surface);
+    border:1px solid var(--surface-border);
+    color:var(--text-muted);
+    font-weight:600;
+    font-size:.9rem;
+    transition:all var(--transition);
+  }
+  .filter-btn:hover{
+    color:#fff;
+    border-color:var(--accent);
+  }
+  .filter-btn.active{
+    background:linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color:#fff;
+    border-color:transparent;
+    box-shadow:var(--shadow-glow);
+  }
+
+  .product-grid{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:26px;
+  }
+  .product-card{
+    background:var(--surface);
+    border:1px solid var(--surface-border);
+    border-radius:var(--radius-md);
+    overflow:hidden;
+    backdrop-filter:blur(10px);
+    transition:transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    opacity:0; transform:translateY(30px);
+  }
+  .product-card.show{
+    opacity:1; transform:translateY(0);
+  }
+  .product-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 16px 32px rgba(124,58,237,0.3);
+    border-color:var(--primary-light);
+  }
+  .product-thumb{
+    position:relative;
+    width:100%;
+    height:190px;
+    overflow:hidden;
+    background:#1a1530;
+  }
+  .product-thumb img{
+    width:100%; height:100%;
+    object-fit:contain;
+    padding:14px;
+    transition:transform .5s ease;
+  }
+  .product-card:hover .product-thumb img{
+    transform:scale(1.08);
+  }
+  .product-cat-tag{
+    position:absolute;
+    top:12px; left:12px;
+    background:rgba(13,11,26,0.75);
+    border:1px solid var(--accent);
+    color:var(--accent-glow);
+    font-size:.7rem;
+    font-weight:700;
+    padding:5px 12px;
+    border-radius:100px;
+    backdrop-filter:blur(6px);
+  }
+  .product-info{
+    padding:18px;
+  }
+  .product-info h3{
+    font-size:1rem;
+    font-weight:700;
+    margin-bottom:8px;
+    min-height:44px;
+    line-height:1.4;
+  }
+  .product-price{
+    color:var(--accent-glow);
+    font-size:1.25rem;
+    font-weight:800;
+    margin-bottom:14px;
+  }
+  .product-price::after{
+    content:" ฿";
+    font-size:.9rem;
+  }
+  .btn-buy{
+    width:100%;
+    padding:11px;
+    border-radius:var(--radius-sm);
+    background:linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color:#fff;
+    font-weight:700;
+    font-size:.9rem;
+    transition:all var(--transition);
+  }
+  .btn-buy:hover{
+    background:linear-gradient(135deg, var(--accent), #0891b2);
+    box-shadow:0 0 20px rgba(34,211,238,0.5);
+    transform:scale(1.02);
+  }
+
+  /* ==========================================================
+     7. CONTACT SECTION
+     ========================================================== */
+  .contact{
+    padding:100px 0;
+    background:var(--bg-alt);
+  }
+  .contact-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+  }
+  .contact-cards{
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+  }
+  .contact-card{
+    display:flex;
+    align-items:center;
+    gap:18px;
+    background:var(--surface);
+    border:1px solid var(--surface-border);
+    border-radius:var(--radius-md);
+    padding:20px 22px;
+    transition:transform var(--transition), border-color var(--transition);
+  }
+  .contact-card:hover{
+    transform:translateX(6px);
+    border-color:var(--accent);
+  }
+  .contact-card .icon-box{
+    width:52px; height:52px;
+    flex-shrink:0;
+    border-radius:14px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:1.4rem;
+    background:linear-gradient(135deg, var(--primary), var(--accent));
+    box-shadow:var(--shadow-glow);
+  }
+  .contact-card h4{ font-size:1rem; margin-bottom:3px; }
+  .contact-card p{ color:var(--text-muted); font-size:.88rem; }
+
+  .map-wrap{
+    border-radius:var(--radius-lg);
+    overflow:hidden;
+    border:1px solid var(--surface-border);
+    box-shadow:var(--shadow-md);
+    min-height:360px;
+  }
+  .map-wrap iframe{
+    width:100%; height:100%;
+    min-height:360px;
+    border:0;
+    filter:invert(92%) hue-rotate(180deg) contrast(90%);
+  }
+
+  /* ==========================================================
+     8. FOOTER
+     ========================================================== */
+  footer{
+    background:#0a0815;
+    padding:60px 0 24px;
+    border-top:1px solid var(--surface-border);
+  }
+  .footer-grid{
+    display:grid;
+    grid-template-columns:1.4fr 1fr 1fr;
+    gap:40px;
+    margin-bottom:40px;
+  }
+  .footer-brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-weight:800;
+    font-size:1.2rem;
+    margin-bottom:14px;
+  }
+  .footer-brand img{
+    width:36px; height:36px;
+    border-radius:50%;
+    border:2px solid var(--accent);
+  }
+  .footer-col p{ color:var(--text-muted); font-size:.9rem; }
+  .footer-col h4{ margin-bottom:16px; font-size:1rem; }
+  .footer-col ul li{ margin-bottom:10px; }
+  .footer-col ul li a{
+    color:var(--text-muted);
+    font-size:.9rem;
+    transition:color var(--transition);
+  }
+  .footer-col ul li a:hover{ color:var(--accent-glow); }
+
+  .social-row{
+    display:flex;
+    gap:12px;
+    margin-top:14px;
+  }
+  .social-row a{
+    width:40px; height:40px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:var(--surface);
+    border:1px solid var(--surface-border);
+    transition:all var(--transition);
+    font-size:1.1rem;
+  }
+  .social-row a:hover{
+    background:linear-gradient(135deg, var(--primary), var(--accent));
+    transform:translateY(-4px);
+  }
+
+  .footer-bottom{
+    text-align:center;
+    padding-top:24px;
+    border-top:1px solid var(--surface-border);
+    color:var(--text-muted);
+    font-size:.85rem;
+  }
+
+  /* ==========================================================
+     9. BACK TO TOP + TOAST
+     ========================================================== */
+  .back-top{
+    position:fixed;
+    bottom:28px; right:28px;
+    width:50px; height:50px;
+    border-radius:50%;
+    background:linear-gradient(135deg, var(--primary), var(--accent));
+    color:#fff;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:var(--shadow-glow);
+    font-size:1.2rem;
+    opacity:0; visibility:hidden;
+    transform:translateY(20px);
+    transition:all var(--transition);
+    z-index:900;
+  }
+  .back-top.show{
+    opacity:1; visibility:visible; transform:translateY(0);
+  }
+  .back-top:hover{ transform:scale(1.1); }
+
+  .toast{
+    position:fixed;
+    bottom:30px; left:50%;
+    transform:translateX(-50%) translateY(20px);
+    background:rgba(13,11,26,0.95);
+    border:1px solid var(--accent);
+    color:#fff;
+    padding:14px 26px;
+    border-radius:100px;
+    font-size:.9rem;
+    font-weight:600;
+    box-shadow:0 0 24px rgba(34,211,238,0.4);
+    opacity:0;
+    pointer-events:none;
+    transition:all .35s ease;
+    z-index:2000;
+  }
+  .toast.show{
+    opacity:1;
+    transform:translateX(-50%) translateY(0);
+  }
+
+  /* ==========================================================
+     10. SCROLL REVEAL (fade-in general sections)
+     ========================================================== */
+  .reveal{
+    opacity:0;
+    transform:translateY(30px);
+    transition:opacity .7s ease, transform .7s ease;
+  }
+  .reveal.visible{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+  /* ==========================================================
+     11. RESPONSIVE
+     ========================================================== */
+  @media (max-width:1024px){
+    .product-grid{ grid-template-columns:repeat(3,1fr); }
+    .hero-inner{ grid-template-columns:1fr; text-align:center; }
+    .hero-actions{ justify-content:center; }
+    .hero-stats{ justify-content:center; }
+    .about-grid{ grid-template-columns:1fr; }
+    .contact-grid{ grid-template-columns:1fr; }
+    .footer-grid{ grid-template-columns:1fr 1fr; }
+  }
+
+  @media (max-width:768px){
+    .nav-links{
+      position:fixed;
+      top:70px; right:-100%;
+      flex-direction:column;
+      width:78%;
+      max-width:320px;
+      height:calc(100vh - 70px);
+      background:rgba(13,11,26,0.97);
+      backdrop-filter:blur(16px);
+      padding:30px 20px;
+      align-items:flex-start;
+      transition:right var(--transition);
+      border-left:1px solid var(--surface-border);
+    }
+    .nav-links.open{ right:0; }
+    .nav-links a{ width:100%; padding:14px 18px; }
+    .nav-toggle{ display:flex; }
+    .product-grid{ grid-template-columns:repeat(2,1fr); }
+    .about-features{ grid-template-columns:1fr 1fr; }
+    .footer-grid{ grid-template-columns:1fr; text-align:center; }
+    .footer-brand{ justify-content:center; }
+    .social-row{ justify-content:center; }
+  }
+
+  @media (max-width:480px){
+    .product-grid{ grid-template-columns:1fr 1fr; }
+    .hero{ padding-top:100px; }
+    .hero-stats div{ min-width:100px; padding:12px 16px; }
+    .product-info h3{ font-size:.88rem; }
+    .container{ padding:0 16px; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVBAR
+  ============================================================ -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#hero" class="nav-brand">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQHk_4YcTG_LoBNvB4_kU7lvI0NDdvingC0-A&s" alt="EarthComputer Logo">
+        <span>EarthComputer</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#hero" class="nav-link active">หน้าแรก</a>
+        <a href="#products" class="nav-link">สินค้า</a>
+        <a href="#about" class="nav-link">เกี่ยวกับเรา</a>
+        <a href="#contact" class="nav-link">ติดต่อ</a>
+      </nav>
+
+      <button class="nav-toggle" id="navToggle" aria-label="เปิดเมนู">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       1. HERO SECTION
+  ============================================================ -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQijjUqyJfAZV3tlexw-KwKYrLPyVxjVEjTmfN7MuyvO2fTEZvqQzdF4UwK&s=10" alt="EarthComputer Banner">
+    </div>
+    <div class="container hero-inner">
+      <div class="hero-content">
+        <div class="hero-badge"><span class="dot"></span> ร้านคอมพิวเตอร์และเกมมิ่งครบวงจร</div>
+        <h1>EarthComputer<br><span class="highlight">แรงทุกสเปก พร้อมทุกการใช้งาน</span></h1>
+        <p class="desc">
+          จำหน่าย CPU, การ์ดจอ, เมนบอร์ด, RAM, SSD, Power Supply และอุปกรณ์เสริม
+          พร้อมบริการประกอบคอม อัปเกรด ซ่อม และให้คำแนะนำสเปกตามงบประมาณ
+          เน้นสินค้าคุณภาพ ราคาคุ้มค่า บริการจริงใจ
+        </p>
+        <div class="hero-actions">
+          <a href="#products" class="btn btn-primary">🛒 ดูสินค้า</a>
+          <a href="#contact" class="btn btn-outline">ติดต่อเรา</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>10+</strong><span>รายการสินค้า</span></div>
+          <div><strong>4</strong><span>หมวดหมู่หลัก</span></div>
+          <div><strong>100%</strong><span>ของแท้ มีประกัน</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="glow-card">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQijjUqyJfAZV3tlexw-KwKYrLPyVxjVEjTmfN7MuyvO2fTEZvqQzdF4UwK&s=10" alt="สินค้าคอมพิวเตอร์">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       2. ABOUT SECTION
+  ============================================================ -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-img reveal">
+          <img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?q=80&w=1200&auto=format&fit=crop" alt="ภายในร้าน EarthComputer">
+        </div>
+        <div class="about-text reveal">
+          <h2>เกี่ยวกับ <span>EarthComputer</span></h2>
+          <p>
+            ร้านจำหน่ายอุปกรณ์คอมพิวเตอร์และเกมมิ่งครบวงจร จำหน่าย CPU, การ์ดจอ, เมนบอร์ด, RAM,
+            SSD, Power Supply และอุปกรณ์เสริม พร้อมบริการประกอบคอม อัปเกรด ซ่อม
+            และให้คำแนะนำในการเลือกสเปกตามงบประมาณ โดยเน้นสินค้าคุณภาพ ราคาคุ้มค่า
+            และบริการที่จริงใจกับลูกค้าทุกคน
+          </p>
+          <div class="about-features">
+            <div class="feature-card">
+              <div class="icon">⚡</div>
+              <h4>สเปกแรง</h4>
+              <p>คัดสรรอุปกรณ์คุณภาพสูง</p>
+            </div>
+            <div class="feature-card">
+              <div class="icon">🛠️</div>
+              <h4>บริการประกอบ</h4>
+              <p>ประกอบ อัปเกรด ซ่อมครบ</p>
+            </div>
+            <div class="feature-card">
+              <div class="icon">💰</div>
+              <h4>ราคาคุ้มค่า</h4>
+              <p>คุ้มทุกบาททุกสตางค์</p>
+            </div>
+            <div class="feature-card">
+              <div class="icon">🤝</div>
+              <h4>บริการจริงใจ</h4>
+              <p>แนะนำสเปกตามงบประมาณ</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       3. PRODUCT SECTION
+  ============================================================ -->
+  <section class="products" id="products">
+    <div class="container">
+      <h2 class="section-title reveal">สินค้าแนะนำ</h2>
+      <p class="section-sub reveal">เลือกซื้ออุปกรณ์คอมพิวเตอร์และเกมมิ่งคุณภาพดี ราคาคุ้มค่า จากทุกหมวดหมู่</p>
+
+      <!-- Filter หมวดหมู่ -->
+      <div class="filter-bar reveal">
+        <button class="filter-btn active" data-filter="all">ทั้งหมด</button>
+        <button class="filter-btn" data-filter="อุปกรณ์คอมพิวเตอร์">อุปกรณ์ประกอบคอมพิวเตอร์</button>
+        <button class="filter-btn" data-filter="เก้าอี้">เก้าอี้</button>
+        <button class="filter-btn" data-filter="จอคอม">จอคอมพิวเตอร์</button>
+        <button class="filter-btn" data-filter="หูฟัง">หูฟัง</button>
+      </div>
+
+      <!-- Product Grid (สร้างด้วย JavaScript จาก productData) -->
+      <div class="product-grid" id="productGrid"></div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       4. CONTACT SECTION
+  ============================================================ -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <h2 class="section-title reveal">ติดต่อเรา</h2>
+      <p class="section-sub reveal">สอบถามสินค้า สั่งซื้อ หรือปรึกษาสเปกคอมได้ทุกช่องทาง</p>
+
+      <div class="contact-grid">
+        <div class="contact-cards reveal">
+          <a class="contact-card" href="https://www.facebook.com/search/top?q=Chatchakorn%20simkum" target="_blank" rel="noopener">
+            <div class="icon-box">📘</div>
+            <div>
+              <h4>Facebook</h4>
+              <p>Chatchakorn simkum</p>
+            </div>
+          </a>
+          <a class="contact-card" href="https://line.me/ti/p/~chatchakorn" target="_blank" rel="noopener">
+            <div class="icon-box">💬</div>
+            <div>
+              <h4>LINE</h4>
+              <p>chatchakorn</p>
+            </div>
+          </a>
+          <a class="contact-card" href="tel:0636482526">
+            <div class="icon-box">📞</div>
+            <div>
+              <h4>โทรศัพท์</h4>
+              <p>063-648-2526</p>
+            </div>
+          </a>
+          <a class="contact-card" href="https://www.google.com/maps/search/?api=1&query=EarthComputer" target="_blank" rel="noopener">
+            <div class="icon-box">📍</div>
+            <div>
+              <h4>Google Map</h4>
+              <p>คลิกเพื่อดูตำแหน่งร้านบนแผนที่</p>
+            </div>
+          </a>
+        </div>
+
+        <div class="map-wrap reveal">
+          <iframe
+            src="https://maps.google.com/maps?q=%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%84%E0%B8%AD%E0%B8%A1%E0%B8%9E%E0%B8%B4%E0%B8%A7%E0%B9%80%E0%B8%95%E0%B8%AD%E0%B8%A3%E0%B9%8C&t=&z=13&ie=UTF8&iwloc=&output=embed"
+            loading="lazy"
+            title="Google Map EarthComputer"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       5. FOOTER
+  ============================================================ -->
+  <footer id="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-brand">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQHk_4YcTG_LoBNvB4_kU7lvI0NDdvingC0-A&s" alt="EarthComputer Logo">
+            <span>EarthComputer</span>
+          </div>
+          <p>แรงทุกสเปก พร้อมทุกการใช้งาน — ร้านจำหน่ายอุปกรณ์คอมพิวเตอร์และเกมมิ่งครบวงจร พร้อมบริการประกอบ อัปเกรด และซ่อม</p>
+          <div class="social-row">
+            <a href="https://www.facebook.com/search/top?q=Chatchakorn%20simkum" target="_blank" rel="noopener" aria-label="Facebook">📘</a>
+            <a href="https://line.me/ti/p/~chatchakorn" target="_blank" rel="noopener" aria-label="LINE">💬</a>
+            <a href="tel:0636482526" aria-label="โทรศัพท์">📞</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>เมนู</h4>
+          <ul>
+            <li><a href="#hero">หน้าแรก</a></li>
+            <li><a href="#products">สินค้า</a></li>
+            <li><a href="#about">เกี่ยวกับเรา</a></li>
+            <li><a href="#contact">ติดต่อ</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>หมวดหมู่สินค้า</h4>
+          <ul>
+            <li><a href="#products">อุปกรณ์ประกอบคอมพิวเตอร์</a></li>
+            <li><a href="#products">เก้าอี้</a></li>
+            <li><a href="#products">จอคอมพิวเตอร์</a></li>
+            <li><a href="#products">หูฟัง</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        &copy; <span id="year"></span> EarthComputer. สงวนลิขสิทธิ์ทุกประการ.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ปุ่มกลับด้านบน -->
+  <button class="back-top" id="backTop" aria-label="กลับด้านบน">↑</button>
+
+  <!-- Toast แจ้งเตือน -->
+  <div class="toast" id="toast">เพิ่มสินค้าในตะกร้าแล้ว!</div>
+
+<script>
+/* ============================================================
+   ข้อมูลสินค้าทั้งหมด 10 รายการ
+   category ใช้จับคู่กับปุ่ม filter (data-filter)
+============================================================ */
+const productData = [
+  {
+    name: "หูฟัง HyperX Cloud Alpha",
+    price: 3530,
+    category: "หูฟัง",
+    categoryLabel: "หูฟัง",
+    img: "https://row.hyperx.com/cdn/shop/products/hyperx_cloud_alpha_blackred_1_main.jpg?v=1662420668"
+  },
+  {
+    name: "จอคอม ASUS ROG STRIX XG27UCS 160Hz",
+    price: 10632,
+    category: "จอคอม",
+    categoryLabel: "จอคอมพิวเตอร์",
+    img: "https://mercular.s3.ap-southeast-1.amazonaws.com/images/products/2024/08/Computer/XG27UCS-1.jpg"
+  },
+  {
+    name: "AMD RYZEN 7 9700X",
+    price: 12290,
+    category: "อุปกรณ์คอมพิวเตอร์",
+    categoryLabel: "อุปกรณ์ประกอบคอมพิวเตอร์",
+    img: "https://ihcupload.s3.ap-southeast-1.amazonaws.com/img/product/products88935_800.jpg"
+  },
+  {
+    name: "MSI GeForce RTX 4060 Ti",
+    price: 16300,
+    category: "อุปกรณ์คอมพิวเตอร์",
+    categoryLabel: "อุปกรณ์ประกอบคอมพิวเตอร์",
+    img: "https://iristechworld.com/wp-content/uploads/2025/08/msi-rtx4060ti-gaming-x-8g-5-square_medium.jpg"
+  },
+  {
+    name: "เก้าอี้เกมมิ่ง NUBWO X118",
+    price: 3990,
+    category: "เก้าอี้",
+    categoryLabel: "เก้าอี้",
+    img: "https://www.nubwo.co.th/wp-content/uploads/2023/08/PNG_X118_02_Red.png"
+  },
+  {
+    name: "เมนบอร์ด ASUS ROG STRIX Z390-H",
+    price: 3554,
+    category: "อุปกรณ์คอมพิวเตอร์",
+    categoryLabel: "อุปกรณ์ประกอบคอมพิวเตอร์",
+    img: "https://www.jib.co.th/img_master/product/original/2023012110222248314_1.jpg"
+  },
+  {
+    name: "Kingston RAM 32GB DDR4 3200MHz",
+    price: 2950,
+    category: "อุปกรณ์คอมพิวเตอร์",
+    categoryLabel: "อุปกรณ์ประกอบคอมพิวเตอร์",
+    img: "https://www.jib.co.th/img_master/product/original/2022052415341453404_1.JPG"
+  },
+  {
+    name: "M.2 WD Blue SN5000 1TB",
+    price: 2500,
+    category: "อุปกรณ์คอมพิวเตอร์",
+    categoryLabel: "อุปกรณ์ประกอบคอมพิวเตอร์",
+    img: "https://ihcupload.s3.ap-southeast-1.amazonaws.com/img/product/products106565_800.jpg"
+  },
+  {
+    name: "Corsair 650W CX650M",
+    price: 3200,
+    category: "อุปกรณ์คอมพิวเตอร์",
+    categoryLabel: "อุปกรณ์ประกอบคอมพิวเตอร์",
+    img: "https://www.jib.co.th/img_master/product/original/20180723125230_21419_24_1.png"
+  },
+  {
+    name: "Logitech Wireless Combo MK220",
+    price: 2000,
+    category: "อุปกรณ์คอมพิวเตอร์",
+    categoryLabel: "อุปกรณ์ประกอบคอมพิวเตอร์",
+    img: "https://res.cloudinary.com/itcity-production/image/upload/f_jpg,q_80,w_1000/v1651717816/products/PRD202203000331/skus/rd6n890cby6un2w7hpva.jpg"
+  }
+];
+
+/* ============================================================
+   สร้าง Product Card แบบ Dynamic
+============================================================ */
+const productGrid = document.getElementById('productGrid');
+
+function renderProducts(list){
+  productGrid.innerHTML = list.map((p, i) => `
+    <div class="product-card" data-category="${p.category}" style="transition-delay:${(i % 8) * 0.06}s">
+      <div class="product-thumb">
+        <span class="product-cat-tag">${p.categoryLabel}</span>
+        <img src="${p.img}" alt="${p.name}" loading="lazy">
+      </div>
+      <div class="product-info">
+        <h3>${p.name}</h3>
+        <div class="product-price">${p.price.toLocaleString('th-TH')}</div>
+        <button class="btn-buy" onclick="handleBuy('${p.name.replace(/'/g,"\\'")}')">สั่งซื้อ</button>
+      </div>
+    </div>
+  `).join('');
+
+  /* ทำ animation fade-in ให้การ์ดหลังสร้างเสร็จ */
+  requestAnimationFrame(() => {
+    document.querySelectorAll('.product-card').forEach(card => card.classList.add('show'));
+  });
+}
+
+renderProducts(productData);
+
+/* ============================================================
+   Filter สินค้าตามหมวดหมู่
+============================================================ */
+const filterBtns = document.querySelectorAll('.filter-btn');
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    filterBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    const filter = btn.dataset.filter;
+    const filtered = filter === 'all' ? productData : productData.filter(p => p.category === filter);
+    renderProducts(filtered);
+  });
+});
+
+/* ============================================================
+   ปุ่ม "สั่งซื้อ" -> เปิด LINE พร้อม toast แจ้งเตือน
+============================================================ */
+function handleBuy(productName){
+  showToast(`สนใจสั่งซื้อ "${productName}" กำลังพาไปที่ LINE...`);
+  setTimeout(() => {
+    window.open('https://line.me/ti/p/~chatchakorn', '_blank');
+  }, 900);
+}
+
+function showToast(msg){
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
+}
+
+/* ============================================================
+   Navbar: scroll effect + mobile toggle + active link
+============================================================ */
+const navbar = document.getElementById('navbar');
+const navToggle = document.getElementById('navToggle');
+const navLinks = document.getElementById('navLinks');
+
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 40);
+  toggleBackTop();
+  highlightActiveSection();
+});
+
+navToggle.addEventListener('click', () => {
+  navLinks.classList.toggle('open');
+});
+
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', () => navLinks.classList.remove('open'));
+});
+
+/* ไฮไลต์เมนูตาม section ที่กำลังมองเห็น */
+const sections = ['hero','products','about','contact'].map(id => document.getElementById(id));
+function highlightActiveSection(){
+  const scrollPos = window.scrollY + window.innerHeight / 3;
+  sections.forEach(sec => {
+    if(!sec) return;
+    const top = sec.offsetTop;
+    const bottom = top + sec.offsetHeight;
+    const link = document.querySelector(`.nav-links a[href="#${sec.id}"]`);
+    if(link){
+      if(scrollPos >= top && scrollPos < bottom){
+        document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+        link.classList.add('active');
+      }
+    }
+  });
+}
+
+/* ============================================================
+   ปุ่มกลับด้านบน
+============================================================ */
+const backTop = document.getElementById('backTop');
+function toggleBackTop(){
+  backTop.classList.toggle('show', window.scrollY > 500);
+}
+backTop.addEventListener('click', () => {
+  window.scrollTo({ top:0, behavior:'smooth' });
+});
+
+/* ============================================================
+   Scroll Reveal Animation (Intersection Observer)
+============================================================ */
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15 });
+
+revealEls.forEach(el => observer.observe(el));
+
+/* ============================================================
+   ปีลิขสิทธิ์อัตโนมัติ
+============================================================ */
+document.getElementById('year').textContent = new Date().getFullYear() + 543; // ปี พ.ศ.
+</script>
+</body>
+  </html>
